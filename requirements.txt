@@ -1,3 +1,4 @@
 scikit-learn
 shap
+scipy>=1.11
 tensorflow
