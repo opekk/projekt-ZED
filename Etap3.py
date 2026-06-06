@@ -5,21 +5,18 @@ import pandas as pd
 import numpy as np
 from sklearn.model_selection import StratifiedKFold
 from sklearn.preprocessing import StandardScaler
-from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier, IsolationForest
 from sklearn.linear_model import LogisticRegression
-from sklearn.neural_network import MLPClassifier
 from sklearn.metrics import average_precision_score
 
 # Flaga konfiguracyjna - True = smoke test, False = pełna ewaluacja
 SMOKE_TEST = False
-# Eksperyment: jeśli True, ewaluuje przeciwko generated_class zamiast Class.
-# To pomaga sprawdzić hipotezę, że paper używa AE-etykiet także do ewaluacji
-# (co dałoby znacznie wyższe AUPRC). False = poprawna metodologia (ground truth).
-EVAL_AGAINST_GENERATED = False
 
-LABELED_DIR = 'artifacts/labeled_datasets'
-RANKINGS_PATH = 'artifacts/feature_rankings.json'
+ARTIFACTS_DIR = 'artifacts'
+FEATURE_SELECTION_DIR = os.path.join(ARTIFACTS_DIR, 'feature_selection')
+LABELED_DIR = os.path.join(ARTIFACTS_DIR, 'labeled_datasets')
+EVALUATION_DIR = os.path.join(ARTIFACTS_DIR, 'evaluation')
+RANKINGS_PATH = os.path.join(FEATURE_SELECTION_DIR, 'feature_rankings.json')
 
 FEATURE_SETS_FULL = ['top29', 'top15', 'top10']
 P_VALUES_FULL = [500, 1000, 1500]
@@ -33,12 +30,10 @@ N_SPLITS = 5
 
 
 def build_models():
+    """Dwa modele nadzorowane uzywane w uproszczonej ewaluacji."""
     return {
-        'DT': DecisionTreeClassifier(random_state=42),
         'RF': RandomForestClassifier(n_estimators=100, max_depth=4, n_jobs=-1, random_state=42),
         'LR': LogisticRegression(max_iter=1000, random_state=42),
-        'MLP': MLPClassifier(hidden_layer_sizes=(100,), batch_size=200,
-                             max_iter=300, random_state=42),
     }
 
 
@@ -48,14 +43,20 @@ def feature_set_to_key(feature_set_name):
 
 
 def evaluate_fold(X_train, X_test, y_gen_train, y_true_test):
-    """Ewaluuje wszystkie 5 modeli na jednym foldzie. Zwraca dict model -> AUPRC."""
+    """Ewaluuje RF/LR oraz IF baseline na jednym foldzie. Zwraca dict model -> AUPRC."""
+    if np.unique(y_gen_train).size < 2:
+        raise ValueError(
+            "Fold treningowy zawiera tylko jedna klase generated_class; "
+            "modele nadzorowane nie moga byc poprawnie wytrenowane."
+        )
+
     scaler = StandardScaler()
     X_train_s = scaler.fit_transform(X_train)
     X_test_s = scaler.transform(X_test)
 
     results = {}
 
-    # 4 modele nadzorowane - uczone na y_gen_train, oceniane na y_true_test
+    # Modele nadzorowane ucza sie na generated_class, a oceniane sa na ground truth.
     for name, model in build_models().items():
         model.fit(X_train_s, y_gen_train)
         proba = model.predict_proba(X_test_s)[:, 1]
@@ -78,9 +79,17 @@ def evaluate_dataset(feature_set, p, features, n_repeats):
     print(f"Wczytywanie: {csv_path}")
     df = pd.read_csv(csv_path)
 
+    required_columns = set(features) | {'Class', 'generated_class'}
+    missing_columns = sorted(required_columns - set(df.columns))
+    if missing_columns:
+        raise KeyError(f"Brak kolumn w {csv_path}: {missing_columns}")
+
     X = df[features].values
     y_generated = df['generated_class'].values
     y_true = df['Class'].values
+    n_generated = int(y_generated.sum())
+    if n_generated != p:
+        print(f"  UWAGA: generated_class ma {n_generated} pozytywnych etykiet, oczekiwano {p}.")
 
     rows = []
     for repeat in range(n_repeats):
@@ -91,10 +100,9 @@ def evaluate_dataset(feature_set, p, features, n_repeats):
         # "the ground truth labels are used for the splits"
         for fold, (train_idx, test_idx) in enumerate(skf.split(X, y_true)):
             t0 = time.time()
-            y_test_eval = y_generated[test_idx] if EVAL_AGAINST_GENERATED else y_true[test_idx]
             fold_results = evaluate_fold(
                 X[train_idx], X[test_idx],
-                y_generated[train_idx], y_test_eval,
+                y_generated[train_idx], y_true[test_idx],
             )
             elapsed = time.time() - t0
 
@@ -110,6 +118,7 @@ def evaluate_dataset(feature_set, p, features, n_repeats):
                     'fold': fold,
                     'auprc': auprc,
                     'n_train_positives': n_train_pos,
+                    'n_test_true_positives': n_test_true_pos,
                 })
 
             scores_str = '  '.join(f'{m}={v:.4f}' for m, v in fold_results.items())
@@ -122,21 +131,28 @@ def evaluate_dataset(feature_set, p, features, n_repeats):
 
 def main():
     mode = "SMOKE TEST" if SMOKE_TEST else "PEŁNA EWALUACJA"
-    eval_target = "generated_class (AE-etykiety)" if EVAL_AGAINST_GENERATED else "Class (ground truth)"
     print(f"--- ETAP 3: {mode} ---")
-    print(f"Ewaluacja przeciwko: {eval_target}")
 
     feature_sets = FEATURE_SETS_SMOKE if SMOKE_TEST else FEATURE_SETS_FULL
     p_values = P_VALUES_SMOKE if SMOKE_TEST else P_VALUES_FULL
     n_repeats = N_REPEATS_SMOKE if SMOKE_TEST else N_REPEATS_FULL
 
-    expected_runs = len(feature_sets) * len(p_values) * 5 * n_repeats * N_SPLITS
+    n_models = len(build_models()) + 1  # +1 dla IF baseline
+    expected_runs = len(feature_sets) * len(p_values) * n_models * n_repeats * N_SPLITS
     print(f"Planowane uruchomienia: {len(feature_sets)} dataset × "
-          f"{len(p_values)} P × 5 modeli × {n_repeats} powtórzeń × "
+          f"{len(p_values)} P × {n_models} modeli × {n_repeats} powtórzeń × "
           f"{N_SPLITS} foldów = {expected_runs}")
 
     with open(RANKINGS_PATH, 'r') as f:
         feature_rankings = json.load(f)
+
+    missing_keys = [
+        feature_set_to_key(fs)
+        for fs in feature_sets
+        if feature_set_to_key(fs) not in feature_rankings
+    ]
+    if missing_keys:
+        raise KeyError(f"Brak wymaganych rankingow w {RANKINGS_PATH}: {missing_keys}")
 
     all_rows = []
     t_start = time.time()
@@ -149,9 +165,13 @@ def main():
     total_elapsed = time.time() - t_start
     print(f"\n--- Zakończono w {total_elapsed:.1f}s ---")
 
+    os.makedirs(EVALUATION_DIR, exist_ok=True)
     out_name = 'etap3_results_smoke.csv' if SMOKE_TEST else 'etap3_results.csv'
-    out_path = os.path.join('artifacts', out_name)
+    out_path = os.path.join(EVALUATION_DIR, out_name)
     results_df = pd.DataFrame(all_rows)
+    if results_df.empty:
+        raise RuntimeError("Brak wynikow do zapisu; sprawdz pliki wejsciowe Etapu 2.")
+
     results_df.to_csv(out_path, index=False)
     print(f"Wyniki zapisane do: {out_path}  ({len(results_df)} wierszy)")
 

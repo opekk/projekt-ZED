@@ -1,7 +1,9 @@
 import os
 import pandas as pd
 
-LABELED_DIR = 'artifacts/labeled_datasets'
+ARTIFACTS_DIR = 'artifacts'
+LABELED_DIR = os.path.join(ARTIFACTS_DIR, 'labeled_datasets')
+EVALUATION_DIR = os.path.join(ARTIFACTS_DIR, 'evaluation')
 FEATURE_SETS = ['top29', 'top15', 'top10']
 P_VALUES = [500, 1000, 1500]
 
@@ -59,7 +61,8 @@ def main():
          'precision', 'recall', 'f1']
     ]
 
-    out_path = os.path.join('artifacts', 'label_evaluation.csv')
+    os.makedirs(EVALUATION_DIR, exist_ok=True)
+    out_path = os.path.join(EVALUATION_DIR, 'label_evaluation.csv')
     summary.to_csv(out_path, index=False)
     print(f"\nPodsumowanie zapisane do: {out_path}")
 

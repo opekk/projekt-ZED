@@ -17,7 +17,7 @@ MAIN_SEED = 42
 SPEARMAN_THRESHOLD = 0.98
 OVERLAP15_THRESHOLD = 15
 ANOVA_ALPHA = 0.05
-ARTIFACTS_DIR = 'artifacts'
+ARTIFACTS_DIR = os.path.join('artifacts', 'feature_selection')
 FEATURE_RANKINGS_PATH = os.path.join(ARTIFACTS_DIR, 'feature_rankings.json')
 FEATURE_RANKINGS_KERNEL_PATH = os.path.join(ARTIFACTS_DIR, 'feature_rankings_kernel.json')
 
@@ -303,14 +303,14 @@ def main():
     print(f"\nZapisano:")
     print(f"  - {FEATURE_RANKINGS_PATH}")
     print(f"  - {FEATURE_RANKINGS_KERNEL_PATH}")
-    print(f"  - artifacts/chosen_N.txt")
-    print(f"  - artifacts/shap_stability.csv")
-    print(f"  - artifacts/shap_stability_kernel.csv")
-    print(f"  - artifacts/shap_importance.csv")
-    print(f"  - artifacts/shap_importance_kernel.csv")
-    print(f"  - artifacts/feature_importance_anova_kernel.json")
-    print(f"  - artifacts/feature_importance_tukey_hsd_kernel.csv")
-    print(f"  - artifacts/kernel_vs_paper_overlap.csv")
+    print(f"  - {os.path.join(ARTIFACTS_DIR, 'chosen_N.txt')}")
+    print(f"  - {os.path.join(ARTIFACTS_DIR, 'shap_stability.csv')}")
+    print(f"  - {os.path.join(ARTIFACTS_DIR, 'shap_stability_kernel.csv')}")
+    print(f"  - {os.path.join(ARTIFACTS_DIR, 'shap_importance.csv')}")
+    print(f"  - {os.path.join(ARTIFACTS_DIR, 'shap_importance_kernel.csv')}")
+    print(f"  - {os.path.join(ARTIFACTS_DIR, 'feature_importance_anova_kernel.json')}")
+    print(f"  - {os.path.join(ARTIFACTS_DIR, 'feature_importance_tukey_hsd_kernel.csv')}")
+    print(f"  - {os.path.join(ARTIFACTS_DIR, 'kernel_vs_paper_overlap.csv')}")
 
 
 if __name__ == "__main__":

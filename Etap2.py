@@ -14,7 +14,8 @@ from tensorflow.keras.optimizers import Adam
 
 MAIN_SEED = 42
 ARTIFACTS_DIR = 'artifacts'
-RANKINGS_PATH = os.path.join(ARTIFACTS_DIR, 'feature_rankings.json')
+FEATURE_SELECTION_DIR = os.path.join(ARTIFACTS_DIR, 'feature_selection')
+RANKINGS_PATH = os.path.join(FEATURE_SELECTION_DIR, 'feature_rankings.json')
 LABELED_DIR = os.path.join(ARTIFACTS_DIR, 'labeled_datasets')
 FEATURE_SET_KEYS = ['top_29', 'top_15', 'top_10']
 P_THRESHOLDS = [500, 1000, 1500]
@@ -28,15 +29,15 @@ def build_autoencoder(input_dim):
     input_layer = Input(shape=(input_dim,), name="input")
     encoded = Dense(100, activation='relu', name="encoded_1")(input_layer)
     encoded = Dense(50, activation='relu', name="encoded_2")(encoded)
-    
+
     # --- Dekoder ---
     decoded = Dense(100, activation='tanh', name="decoded_1")(encoded)
     decoded = Dense(input_dim, activation='relu', name="output")(decoded)
-    
+
     # Kompilacja modelu
     autoencoder = Model(inputs=input_layer, outputs=decoded)
     autoencoder.compile(optimizer=Adam(learning_rate=0.0001), loss='mean_squared_error')
-    
+
     return autoencoder
 
 
@@ -87,12 +88,12 @@ def main():
     # 1. Wczytywanie danych
     print("Wczytywanie danych...")
     df = pd.read_csv('creditcard.csv')
-    
+
     # Wczytanie rankingów cech z Etapu 1
     with open(RANKINGS_PATH, 'r') as f:
         feature_rankings = json.load(f)
     validate_feature_rankings(feature_rankings, df)
-        
+
     # Przygotowanie katalogu na wyniki
     os.makedirs(LABELED_DIR, exist_ok=True)
     print(f"Wyniki będą zapisywane w podkatalogach: {LABELED_DIR}/<feature_set>/")
@@ -108,34 +109,34 @@ def main():
 
         # Przygotowanie danych dla bieżącego zestawu cech
         X = df[features]
-        
+
         # Skalowanie danych - kluczowy krok dla sieci neuronowych
         # Cechy V1-V28 są już wyskalowane, ale 'Amount' nie.
         # StandardScaler dopasowujemy do całego zbioru, co jest akceptowalne w podejściu unsupervised.
         scaler = StandardScaler()
         X_scaled = scaler.fit_transform(X)
-        
+
         # Podział danych na zbiór treningowy i walidacyjny (zgodnie z dokumentacją)
         # Używamy tylko danych bez oszustw do treningu, aby model nauczył się "normalności"
         # W naszym podejściu unsupervised nie mamy etykiet, więc trenujemy na wszystkich danych.
         # Podział na train/val jest potrzebny do monitorowania treningu.
         X_train, X_val = train_test_split(X_scaled, test_size=0.2, random_state=MAIN_SEED)
-        
+
         print(f"Kształt danych treningowych: {X_train.shape}")
         print(f"Kształt danych walidacyjnych: {X_val.shape}")
 
         # 3. Budowa i trening autoenkodera
         input_dim = X_scaled.shape[1]
         autoencoder = build_autoencoder(input_dim)
-        
+
         # Definicja EarlyStopping (zgodnie z dokumentacją)
         early_stopping = EarlyStopping(
-            monitor='val_loss', 
-            patience=25, 
+            monitor='val_loss',
+            patience=25,
             restore_best_weights=True,
             verbose=1
         )
-        
+
         print("Rozpoczynanie treningu autoenkodera...")
         autoencoder.fit(
             X_train, X_train,
@@ -146,33 +147,33 @@ def main():
             callbacks=[early_stopping],
             verbose=1
         )
-        
+
         # 4. Obliczenie błędu rekonstrukcji
         print("Obliczanie błędu rekonstrukcji dla całego zbioru danych...")
         X_reconstructed = autoencoder.predict(X_scaled, batch_size=256, verbose=0)
         mse = np.mean(np.power(X_scaled - X_reconstructed, 2), axis=1)
-        
+
         reconstruction_errors = pd.Series(
             mse,
             index=df.index,
             name='reconstruction_error',
         )
-        
+
         # 5. Generowanie etykiet i zapis wyników
         for p in P_THRESHOLDS:
             print(f"Generowanie etykiet dla P={p}...")
-            
+
             # Oznaczamy dokladnie P rekordow z najwyzszym bledem rekonstrukcji.
             generated_labels = make_top_p_labels(reconstruction_errors, p)
-            
+
             # Przygotowanie finalnego DataFrame do zapisu
             df_labeled = df.copy()
             df_labeled['generated_class'] = generated_labels
-            
+
             # Sprawdzenie, czy liczba wygenerowanych fraudów jest poprawna
             num_generated_frauds = df_labeled['generated_class'].sum()
             print(f"   Liczba wygenerowanych fraudów: {num_generated_frauds} (oczekiwano ok. {p})")
-            
+
             # Zapis do pliku
             output_filename = f"labeled_data_p{p}.csv"
             output_path = os.path.join(feature_set_dir, output_filename)

@@ -1,9 +1,31 @@
 # projekt-ZED
 
+### Struktura repozytorium
+
+- `Etap1.py`, `Etap2.py`, `Etap3.py` — kolejne etapy pipeline'u.
+- `evaluate_labels.py` — diagnostyka wygenerowanych etykiet względem ground truth.
+- `docs/plans/` — plany implementacji etapów.
+- `docs/references/` — artykuł źródłowy.
+- `docs/presentation/` — materiały prezentacyjne.
+- `artifacts/feature_selection/` — rankingi i walidacja statystyczna z Etapu 1.
+- `artifacts/labeled_datasets/` — datasety z etykietami z Etapu 2.
+- `artifacts/evaluation/` — wyniki ewaluacji i diagnostyki.
+
+### Uruchomienie
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python Etap1.py
+.venv/bin/python Etap2.py
+.venv/bin/python Etap3.py
+.venv/bin/python evaluate_labels.py
+```
+
 ### Introduction
 
 - Mamy dataseta zwiazanego z oszustwami kart kredytowych.
-- Dane w tym datasecie najczęściej są niezbalansowane i nie są poetykietowane. 
+- Dane w tym datasecie najczęściej są niezbalansowane i nie są poetykietowane.
 (dataset jest etykietowany, autorzy nie korzystaja z etykiet).
 - Naszym celem jest polepszenie etykiet wygenerowanych przez model.
 - SHAP zajmuje się wymienieniem danych najważniejszych dla modelu.

@@ -6362,3 +6362,353 @@ trailer
 startxref
 875312
 %%EOF
+1 0 obj
+<< /CreationDate (D:20250421050456Z00'00') /Creator (Springer) /Title (Unsupervised feature selection and class labeling for credit card fraud)
+/CrossmarkMajorVersionDate (2010-04-23) /Trapped /False /CrossmarkDomainExclusive
+(true) /doi (10.1186/s40537-025-01154-1) /Subject (Journal of Big Data, https://doi.org/10.1186/s40537-025-01154-1)
+/Keywords (Label generation; Unsupervised learning; Credit card fraud detection; SHAP; Feature selection)
+/CrossMarkDomains#5b1#5d (springer.com) /robots (noindex) /ModDate (D:20260422153145Z00'00')
+/Author (Robert K. L. Kennedy ) /Producer (macOS Wersja 15.7.4 \(kompilacja 24G517\) Quartz PDFContext, AppendMode 1.1)
+/CrossMarkDomains#5b2#5d (springerlink.com) >>
+endobj
+3 0 obj
+<< /Annots 7 0 R /Type /Page /Thumb 5 0 R /MediaBox [ 0 0 595.276 790.866
+] /Resources 6 0 R /CropBox [ 0 0 595.276 790.866 ] /PieceInfo << /InDesign
+<< /PageTransformationMatrixList << /0 [ 1 0 0 1 0 0 ] >> /PageItemUIDToLocationDataMap
+<< /0 [ 2319 10 3 487.481 -361.333 538.583 -354.997 1 0 0 1 541.537 -345.823
+] /1 [ 2341 9 3 -107.717 -361.333 -56.6149 -354.686 1 0 0 1 -89.2913 -353.066
+] /2 [ 2388 13 3 56.6929 -361.85 481.333 -344.333 1 0 0 1 141.846 -353.35
+] /3 [ 2410 12 3 -538.583 -361.85 -113.943 -344.5 1 0 0 1 -453.291 -354.026
+] /4 [ 2434 11 3 56.6929 -361.488 538.583 -340.937 1 0 0 1 104.031 -346.252
+] >> /PageWidthList << /0 595.276 >> /NumberofPages 1 /DocumentID (xmp.did:4f2038a2-8fcb-9e4a-a2cf-ee6bda5ee913)
+/LastModified (D:20250421050347Z) /NumberOfPageItemsInPage 5 /OriginalDocumentID
+(adobe:docid:indd:ebfdfdf8-f22e-11db-8fec-eec230f20731) /PageUIDList << /0
+3215 >> >> >> /Parent 8 0 R /Contents 4 0 R /Rotate 0 >>
+endobj
+33 0 obj
+<< /Annots 37 0 R /Type /Page /Thumb 35 0 R /MediaBox [ 0 0 595.276 790.866
+] /Resources 36 0 R /CropBox [ 0 0 595.276 790.866 ] /PieceInfo << /InDesign
+<< /PageTransformationMatrixList << /0 [ 1 0 0 1 0 0 ] >> /PageItemUIDToLocationDataMap
+<< /0 [ 2319 10 3 487.481 -361.333 538.583 -354.997 1 0 0 1 541.537 -345.823
+] /1 [ 2341 9 3 -107.717 -361.333 -56.6149 -354.686 1 0 0 1 -89.2913 -353.066
+] /2 [ 2388 13 3 56.6929 -361.85 481.333 -344.333 1 0 0 1 141.846 -353.35
+] /3 [ 2410 12 3 -538.583 -361.85 -113.943 -344.5 1 0 0 1 -453.291 -354.026
+] /4 [ 2434 11 3 56.6929 -361.488 538.583 -340.937 1 0 0 1 104.031 -346.252
+] >> /PageWidthList << /0 595.276 >> /NumberofPages 1 /DocumentID (xmp.did:4f2038a2-8fcb-9e4a-a2cf-ee6bda5ee913)
+/LastModified (D:20250421050347Z) /NumberOfPageItemsInPage 5 /OriginalDocumentID
+(adobe:docid:indd:ebfdfdf8-f22e-11db-8fec-eec230f20731) /PageUIDList << /0
+3216 >> >> >> /Parent 8 0 R /Contents 34 0 R /Rotate 0 >>
+endobj
+60 0 obj
+<< /Annots 64 0 R /Type /Page /Thumb 62 0 R /MediaBox [ 0 0 595.276 790.866
+] /Resources 63 0 R /CropBox [ 0 0 595.276 790.866 ] /PieceInfo << /InDesign
+<< /PageTransformationMatrixList << /0 [ 1 0 0 1 0 0 ] >> /PageItemUIDToLocationDataMap
+<< /0 [ 2319 10 3 487.481 -361.333 538.583 -354.997 1 0 0 1 541.537 -345.823
+] /1 [ 2341 9 3 -107.717 -361.333 -56.6149 -354.686 1 0 0 1 -89.2913 -353.066
+] /2 [ 2388 13 3 56.6929 -361.85 481.333 -344.333 1 0 0 1 141.846 -353.35
+] /3 [ 2410 12 3 -538.583 -361.85 -113.943 -344.5 1 0 0 1 -453.291 -354.026
+] /4 [ 2434 11 3 56.6929 -361.488 538.583 -340.937 1 0 0 1 104.031 -346.252
+] >> /PageWidthList << /0 595.276 >> /NumberofPages 1 /DocumentID (xmp.did:4f2038a2-8fcb-9e4a-a2cf-ee6bda5ee913)
+/LastModified (D:20250421050348Z) /NumberOfPageItemsInPage 5 /OriginalDocumentID
+(adobe:docid:indd:ebfdfdf8-f22e-11db-8fec-eec230f20731) /PageUIDList << /0
+4018 >> >> >> /Parent 8 0 R /Contents 61 0 R /Rotate 0 >>
+endobj
+79 0 obj
+<< /Annots 83 0 R /Type /Page /Thumb 81 0 R /MediaBox [ 0 0 595.276 790.866
+] /Resources 82 0 R /CropBox [ 0 0 595.276 790.866 ] /PieceInfo << /InDesign
+<< /PageTransformationMatrixList << /0 [ 1 0 0 1 0 0 ] >> /PageItemUIDToLocationDataMap
+<< /0 [ 2319 10 3 487.481 -361.333 538.583 -354.997 1 0 0 1 541.537 -345.823
+] /1 [ 2341 9 3 -107.717 -361.333 -56.6149 -354.686 1 0 0 1 -89.2913 -353.066
+] /2 [ 2388 13 3 56.6929 -361.85 481.333 -344.333 1 0 0 1 141.846 -353.35
+] /3 [ 2410 12 3 -538.583 -361.85 -113.943 -344.5 1 0 0 1 -453.291 -354.026
+] /4 [ 2434 11 3 56.6929 -361.488 538.583 -340.937 1 0 0 1 104.031 -346.252
+] >> /PageWidthList << /0 595.276 >> /NumberofPages 1 /DocumentID (xmp.did:4f2038a2-8fcb-9e4a-a2cf-ee6bda5ee913)
+/LastModified (D:20250421050348Z) /NumberOfPageItemsInPage 5 /OriginalDocumentID
+(adobe:docid:indd:ebfdfdf8-f22e-11db-8fec-eec230f20731) /PageUIDList << /0
+4044 >> >> >> /Parent 8 0 R /Contents 80 0 R /Rotate 0 >>
+endobj
+104 0 obj
+<< /Annots 108 0 R /Type /Page /Thumb 106 0 R /MediaBox [ 0 0 595.276 790.866
+] /Resources 107 0 R /CropBox [ 0 0 595.276 790.866 ] /PieceInfo << /InDesign
+<< /PageTransformationMatrixList << /0 [ 1 0 0 1 0 0 ] >> /PageItemUIDToLocationDataMap
+<< /0 [ 2319 10 3 487.481 -361.333 538.583 -354.997 1 0 0 1 541.537 -345.823
+] /1 [ 2341 9 3 -107.717 -361.333 -56.6149 -354.686 1 0 0 1 -89.2913 -353.066
+] /2 [ 2388 13 3 56.6929 -361.85 481.333 -344.333 1 0 0 1 141.846 -353.35
+] /3 [ 2410 12 3 -538.583 -361.85 -113.943 -344.5 1 0 0 1 -453.291 -354.026
+] /4 [ 2434 11 3 56.6929 -361.488 538.583 -340.937 1 0 0 1 104.031 -346.252
+] >> /PageWidthList << /0 595.276 >> /NumberofPages 1 /DocumentID (xmp.did:4f2038a2-8fcb-9e4a-a2cf-ee6bda5ee913)
+/LastModified (D:20250421050348Z) /NumberOfPageItemsInPage 5 /OriginalDocumentID
+(adobe:docid:indd:ebfdfdf8-f22e-11db-8fec-eec230f20731) /PageUIDList << /0
+4080 >> >> >> /Parent 109 0 R /Contents 105 0 R /Rotate 0 >>
+endobj
+118 0 obj
+<< /Annots 122 0 R /Type /Page /Thumb 120 0 R /MediaBox [ 0 0 595.276 790.866
+] /Resources 121 0 R /CropBox [ 0 0 595.276 790.866 ] /PieceInfo << /InDesign
+<< /PageTransformationMatrixList << /0 [ 1 0 0 1 0 0 ] >> /PageItemUIDToLocationDataMap
+<< /0 [ 2319 10 3 487.481 -361.333 538.583 -354.997 1 0 0 1 541.537 -345.823
+] /1 [ 2341 9 3 -107.717 -361.333 -56.6149 -354.686 1 0 0 1 -89.2913 -353.066
+] /2 [ 2388 13 3 56.6929 -361.85 481.333 -344.333 1 0 0 1 141.846 -353.35
+] /3 [ 2410 12 3 -538.583 -361.85 -113.943 -344.5 1 0 0 1 -453.291 -354.026
+] /4 [ 2434 11 3 56.6929 -361.488 538.583 -340.937 1 0 0 1 104.031 -346.252
+] >> /PageWidthList << /0 595.276 >> /NumberofPages 1 /DocumentID (xmp.did:4f2038a2-8fcb-9e4a-a2cf-ee6bda5ee913)
+/LastModified (D:20250421050348Z) /NumberOfPageItemsInPage 5 /OriginalDocumentID
+(adobe:docid:indd:ebfdfdf8-f22e-11db-8fec-eec230f20731) /PageUIDList << /0
+4107 >> >> >> /Parent 109 0 R /Contents 119 0 R /Rotate 0 >>
+endobj
+172 0 obj
+<< /Annots 176 0 R /Type /Page /Thumb 174 0 R /MediaBox [ 0 0 595.276 790.866
+] /Resources 175 0 R /CropBox [ 0 0 595.276 790.866 ] /PieceInfo << /InDesign
+<< /PageTransformationMatrixList << /0 [ 1 0 0 1 0 0 ] >> /PageItemUIDToLocationDataMap
+<< /0 [ 2319 10 3 487.481 -361.333 538.583 -354.997 1 0 0 1 541.537 -345.823
+] /1 [ 2341 9 3 -107.717 -361.333 -56.6149 -354.686 1 0 0 1 -89.2913 -353.066
+] /2 [ 2388 13 3 56.6929 -361.85 481.333 -344.333 1 0 0 1 141.846 -353.35
+] /3 [ 2410 12 3 -538.583 -361.85 -113.943 -344.5 1 0 0 1 -453.291 -354.026
+] /4 [ 2434 11 3 56.6929 -361.488 538.583 -340.937 1 0 0 1 104.031 -346.252
+] >> /PageWidthList << /0 595.276 >> /NumberofPages 1 /DocumentID (xmp.did:4f2038a2-8fcb-9e4a-a2cf-ee6bda5ee913)
+/LastModified (D:20250421050348Z) /NumberOfPageItemsInPage 5 /OriginalDocumentID
+(adobe:docid:indd:ebfdfdf8-f22e-11db-8fec-eec230f20731) /PageUIDList << /0
+4144 >> >> >> /Parent 109 0 R /Contents 173 0 R /Rotate 0 >>
+endobj
+184 0 obj
+<< /Annots 188 0 R /Type /Page /Thumb 186 0 R /MediaBox [ 0 0 595.276 790.866
+] /Resources 187 0 R /CropBox [ 0 0 595.276 790.866 ] /PieceInfo << /InDesign
+<< /PageTransformationMatrixList << /0 [ 1 0 0 1 0 0 ] >> /PageItemUIDToLocationDataMap
+<< /0 [ 2319 10 3 487.481 -361.333 538.583 -354.997 1 0 0 1 541.537 -345.823
+] /1 [ 2341 9 3 -107.717 -361.333 -56.6149 -354.686 1 0 0 1 -89.2913 -353.066
+] /2 [ 2388 13 3 56.6929 -361.85 481.333 -344.333 1 0 0 1 141.846 -353.35
+] /3 [ 2410 12 3 -538.583 -361.85 -113.943 -344.5 1 0 0 1 -453.291 -354.026
+] /4 [ 2434 11 3 56.6929 -361.488 538.583 -340.937 1 0 0 1 104.031 -346.252
+] >> /PageWidthList << /0 595.276 >> /NumberofPages 1 /DocumentID (xmp.did:4f2038a2-8fcb-9e4a-a2cf-ee6bda5ee913)
+/LastModified (D:20250421050348Z) /NumberOfPageItemsInPage 5 /OriginalDocumentID
+(adobe:docid:indd:ebfdfdf8-f22e-11db-8fec-eec230f20731) /PageUIDList << /0
+4170 >> >> >> /Parent 109 0 R /Contents 185 0 R /Rotate 0 >>
+endobj
+197 0 obj
+<< /Annots 201 0 R /Type /Page /Thumb 199 0 R /MediaBox [ 0 0 595.276 790.866
+] /Resources 200 0 R /CropBox [ 0 0 595.276 790.866 ] /PieceInfo << /InDesign
+<< /PageTransformationMatrixList << /0 [ 1 0 0 1 0 0 ] >> /PageItemUIDToLocationDataMap
+<< /0 [ 2319 10 3 487.481 -361.333 538.583 -354.997 1 0 0 1 541.537 -345.823
+] /1 [ 2341 9 3 -107.717 -361.333 -56.6149 -354.686 1 0 0 1 -89.2913 -353.066
+] /2 [ 2388 13 3 56.6929 -361.85 481.333 -344.333 1 0 0 1 141.846 -353.35
+] /3 [ 2410 12 3 -538.583 -361.85 -113.943 -344.5 1 0 0 1 -453.291 -354.026
+] /4 [ 2434 11 3 56.6929 -361.488 538.583 -340.937 1 0 0 1 104.031 -346.252
+] >> /PageWidthList << /0 595.276 >> /NumberofPages 1 /DocumentID (xmp.did:4f2038a2-8fcb-9e4a-a2cf-ee6bda5ee913)
+/LastModified (D:20250421050349Z) /NumberOfPageItemsInPage 5 /OriginalDocumentID
+(adobe:docid:indd:ebfdfdf8-f22e-11db-8fec-eec230f20731) /PageUIDList << /0
+4208 >> >> >> /Parent 109 0 R /Contents 198 0 R /Rotate 0 >>
+endobj
+210 0 obj
+<< /Annots 214 0 R /Type /Page /Thumb 212 0 R /MediaBox [ 0 0 595.276 790.866
+] /Resources 213 0 R /CropBox [ 0 0 595.276 790.866 ] /PieceInfo << /InDesign
+<< /PageTransformationMatrixList << /0 [ 1 0 0 1 0 0 ] >> /PageItemUIDToLocationDataMap
+<< /0 [ 2319 10 3 487.481 -361.333 538.583 -354.997 1 0 0 1 541.537 -345.823
+] /1 [ 2341 9 3 -107.717 -361.333 -56.6149 -354.686 1 0 0 1 -89.2913 -353.066
+] /2 [ 2388 13 3 56.6929 -361.85 481.333 -344.333 1 0 0 1 141.846 -353.35
+] /3 [ 2410 12 3 -538.583 -361.85 -113.943 -344.5 1 0 0 1 -453.291 -354.026
+] /4 [ 2434 11 3 56.6929 -361.488 538.583 -340.937 1 0 0 1 104.031 -346.252
+] >> /PageWidthList << /0 595.276 >> /NumberofPages 1 /DocumentID (xmp.did:4f2038a2-8fcb-9e4a-a2cf-ee6bda5ee913)
+/LastModified (D:20250421050349Z) /NumberOfPageItemsInPage 5 /OriginalDocumentID
+(adobe:docid:indd:ebfdfdf8-f22e-11db-8fec-eec230f20731) /PageUIDList << /0
+4234 >> >> >> /Parent 215 0 R /Contents 211 0 R /Rotate 0 >>
+endobj
+218 0 obj
+<< /Annots 222 0 R /Type /Page /Thumb 220 0 R /MediaBox [ 0 0 595.276 790.866
+] /Resources 221 0 R /CropBox [ 0 0 595.276 790.866 ] /PieceInfo << /InDesign
+<< /PageTransformationMatrixList << /0 [ 1 0 0 1 0 0 ] >> /PageItemUIDToLocationDataMap
+<< /0 [ 2319 10 3 487.481 -361.333 538.583 -354.997 1 0 0 1 541.537 -345.823
+] /1 [ 2341 9 3 -107.717 -361.333 -56.6149 -354.686 1 0 0 1 -89.2913 -353.066
+] /2 [ 2388 13 3 56.6929 -361.85 481.333 -344.333 1 0 0 1 141.846 -353.35
+] /3 [ 2410 12 3 -538.583 -361.85 -113.943 -344.5 1 0 0 1 -453.291 -354.026
+] /4 [ 2434 11 3 56.6929 -361.488 538.583 -340.937 1 0 0 1 104.031 -346.252
+] >> /PageWidthList << /0 595.276 >> /NumberofPages 1 /DocumentID (xmp.did:4f2038a2-8fcb-9e4a-a2cf-ee6bda5ee913)
+/LastModified (D:20250421050349Z) /NumberOfPageItemsInPage 5 /OriginalDocumentID
+(adobe:docid:indd:ebfdfdf8-f22e-11db-8fec-eec230f20731) /PageUIDList << /0
+4271 >> >> >> /Parent 215 0 R /Contents 219 0 R /Rotate 0 >>
+endobj
+231 0 obj
+<< /Annots 235 0 R /Type /Page /Thumb 233 0 R /MediaBox [ 0 0 595.276 790.866
+] /Resources 234 0 R /CropBox [ 0 0 595.276 790.866 ] /PieceInfo << /InDesign
+<< /PageTransformationMatrixList << /0 [ 1 0 0 1 0 0 ] >> /PageItemUIDToLocationDataMap
+<< /0 [ 2319 10 3 487.481 -361.333 538.583 -354.997 1 0 0 1 541.537 -345.823
+] /1 [ 2341 9 3 -107.717 -361.333 -56.6149 -354.686 1 0 0 1 -89.2913 -353.066
+] /2 [ 2388 13 3 56.6929 -361.85 481.333 -344.333 1 0 0 1 141.846 -353.35
+] /3 [ 2410 12 3 -538.583 -361.85 -113.943 -344.5 1 0 0 1 -453.291 -354.026
+] /4 [ 2434 11 3 56.6929 -361.488 538.583 -340.937 1 0 0 1 104.031 -346.252
+] >> /PageWidthList << /0 595.276 >> /NumberofPages 1 /DocumentID (xmp.did:4f2038a2-8fcb-9e4a-a2cf-ee6bda5ee913)
+/LastModified (D:20250421050349Z) /NumberOfPageItemsInPage 5 /OriginalDocumentID
+(adobe:docid:indd:ebfdfdf8-f22e-11db-8fec-eec230f20731) /PageUIDList << /0
+4297 >> >> >> /Parent 215 0 R /Contents 232 0 R /Rotate 0 >>
+endobj
+243 0 obj
+<< /Annots 247 0 R /Type /Page /Thumb 245 0 R /MediaBox [ 0 0 595.276 790.866
+] /Resources 246 0 R /CropBox [ 0 0 595.276 790.866 ] /PieceInfo << /InDesign
+<< /PageTransformationMatrixList << /0 [ 1 0 0 1 0 0 ] >> /PageItemUIDToLocationDataMap
+<< /0 [ 2319 10 3 487.481 -361.333 538.583 -354.997 1 0 0 1 541.537 -345.823
+] /1 [ 2341 9 3 -107.717 -361.333 -56.6149 -354.686 1 0 0 1 -89.2913 -353.066
+] /2 [ 2388 13 3 56.6929 -361.85 481.333 -344.333 1 0 0 1 141.846 -353.35
+] /3 [ 2410 12 3 -538.583 -361.85 -113.943 -344.5 1 0 0 1 -453.291 -354.026
+] /4 [ 2434 11 3 56.6929 -361.488 538.583 -340.937 1 0 0 1 104.031 -346.252
+] >> /PageWidthList << /0 595.276 >> /NumberofPages 1 /DocumentID (xmp.did:4f2038a2-8fcb-9e4a-a2cf-ee6bda5ee913)
+/LastModified (D:20250421050349Z) /NumberOfPageItemsInPage 5 /OriginalDocumentID
+(adobe:docid:indd:ebfdfdf8-f22e-11db-8fec-eec230f20731) /PageUIDList << /0
+4334 >> >> >> /Parent 215 0 R /Contents 244 0 R /Rotate 0 >>
+endobj
+265 0 obj
+<< /Annots 269 0 R /Type /Page /Thumb 267 0 R /MediaBox [ 0 0 595.276 790.866
+] /Resources 268 0 R /CropBox [ 0 0 595.276 790.866 ] /PieceInfo << /InDesign
+<< /PageTransformationMatrixList << /0 [ 1 0 0 1 0 0 ] >> /PageItemUIDToLocationDataMap
+<< /0 [ 2319 10 3 487.481 -361.333 538.583 -354.997 1 0 0 1 541.537 -345.823
+] /1 [ 2341 9 3 -107.717 -361.333 -56.6149 -354.686 1 0 0 1 -89.2913 -353.066
+] /2 [ 2388 13 3 56.6929 -361.85 481.333 -344.333 1 0 0 1 141.846 -353.35
+] /3 [ 2410 12 3 -538.583 -361.85 -113.943 -344.5 1 0 0 1 -453.291 -354.026
+] /4 [ 2434 11 3 56.6929 -361.488 538.583 -340.937 1 0 0 1 104.031 -346.252
+] >> /PageWidthList << /0 595.276 >> /NumberofPages 1 /DocumentID (xmp.did:4f2038a2-8fcb-9e4a-a2cf-ee6bda5ee913)
+/LastModified (D:20250421050349Z) /NumberOfPageItemsInPage 5 /OriginalDocumentID
+(adobe:docid:indd:ebfdfdf8-f22e-11db-8fec-eec230f20731) /PageUIDList << /0
+4361 >> >> >> /Parent 215 0 R /Contents 266 0 R /Rotate 0 >>
+endobj
+288 0 obj
+<< /Annots 292 0 R /Type /Page /Thumb 290 0 R /MediaBox [ 0 0 595.276 790.866
+] /Resources 291 0 R /CropBox [ 0 0 595.276 790.866 ] /PieceInfo << /InDesign
+<< /PageTransformationMatrixList << /0 [ 1 0 0 1 0 0 ] >> /PageItemUIDToLocationDataMap
+<< /0 [ 2319 10 3 487.481 -361.333 538.583 -354.997 1 0 0 1 541.537 -345.823
+] /1 [ 2341 9 3 -107.717 -361.333 -56.6149 -354.686 1 0 0 1 -89.2913 -353.066
+] /2 [ 2388 13 3 56.6929 -361.85 481.333 -344.333 1 0 0 1 141.846 -353.35
+] /3 [ 2410 12 3 -538.583 -361.85 -113.943 -344.5 1 0 0 1 -453.291 -354.026
+] /4 [ 2434 11 3 56.6929 -361.488 538.583 -340.937 1 0 0 1 104.031 -346.252
+] >> /PageWidthList << /0 595.276 >> /NumberofPages 1 /DocumentID (xmp.did:4f2038a2-8fcb-9e4a-a2cf-ee6bda5ee913)
+/LastModified (D:20250421050349Z) /NumberOfPageItemsInPage 5 /OriginalDocumentID
+(adobe:docid:indd:ebfdfdf8-f22e-11db-8fec-eec230f20731) /PageUIDList << /0
+4398 >> >> >> /Parent 215 0 R /Contents 289 0 R /Rotate 0 >>
+endobj
+297 0 obj
+<< /Annots 301 0 R /Type /Page /Thumb 299 0 R /MediaBox [ 0 0 595.276 790.866
+] /Resources 300 0 R /CropBox [ 0 0 595.276 790.866 ] /PieceInfo << /InDesign
+<< /PageTransformationMatrixList << /0 [ 1 0 0 1 0 0 ] >> /PageItemUIDToLocationDataMap
+<< /0 [ 2319 10 3 487.481 -361.333 538.583 -354.997 1 0 0 1 541.537 -345.823
+] /1 [ 2341 9 3 -107.717 -361.333 -56.6149 -354.686 1 0 0 1 -89.2913 -353.066
+] /2 [ 2388 13 3 56.6929 -361.85 481.333 -344.333 1 0 0 1 141.846 -353.35
+] /3 [ 2410 12 3 -538.583 -361.85 -113.943 -344.5 1 0 0 1 -453.291 -354.026
+] /4 [ 2434 11 3 56.6929 -361.488 538.583 -340.937 1 0 0 1 104.031 -346.252
+] >> /PageWidthList << /0 595.276 >> /NumberofPages 1 /DocumentID (xmp.did:4f2038a2-8fcb-9e4a-a2cf-ee6bda5ee913)
+/LastModified (D:20250421050350Z) /NumberOfPageItemsInPage 5 /OriginalDocumentID
+(adobe:docid:indd:ebfdfdf8-f22e-11db-8fec-eec230f20731) /PageUIDList << /0
+4423 >> >> >> /Parent 215 0 R /Contents 298 0 R /Rotate 0 >>
+endobj
+312 0 obj
+<< /Type /Page /Thumb 314 0 R /MediaBox [ 0 0 595.276 790.866 ] /Resources
+315 0 R /CropBox [ 0 0 595.276 790.866 ] /PieceInfo << /InDesign << /PageTransformationMatrixList
+<< /0 [ 1 0 0 1 0 0 ] >> /PageItemUIDToLocationDataMap << /0 [ 2319 10 3 487.481
+-361.333 538.583 -354.997 1 0 0 1 541.537 -345.823 ] /1 [ 2341 9 3 -107.717
+-361.333 -56.6149 -354.686 1 0 0 1 -89.2913 -353.066 ] /2 [ 2388 13 3 56.6929
+-361.85 481.333 -344.333 1 0 0 1 141.846 -353.35 ] /3 [ 2410 12 3 -538.583
+-361.85 -113.943 -344.5 1 0 0 1 -453.291 -354.026 ] /4 [ 2434 11 3 56.6929
+-361.488 538.583 -340.937 1 0 0 1 104.031 -346.252 ] >> /PageWidthList <<
+/0 595.276 >> /NumberofPages 1 /DocumentID (xmp.did:4f2038a2-8fcb-9e4a-a2cf-ee6bda5ee913)
+/LastModified (D:20250421050350Z) /NumberOfPageItemsInPage 5 /OriginalDocumentID
+(adobe:docid:indd:ebfdfdf8-f22e-11db-8fec-eec230f20731) /PageUIDList << /0
+4460 >> >> >> /Parent 215 0 R /Contents 313 0 R /Rotate 0 >>
+endobj
+316 0 obj
+<< /Type /Page /Thumb 318 0 R /MediaBox [ 0 0 595.276 790.866 ] /Resources
+319 0 R /CropBox [ 0 0 595.276 790.866 ] /PieceInfo << /InDesign << /PageTransformationMatrixList
+<< /0 [ 1 0 0 1 0 0 ] >> /PageItemUIDToLocationDataMap << /0 [ 2319 10 3 487.481
+-361.333 538.583 -354.997 1 0 0 1 541.537 -345.823 ] /1 [ 2341 9 3 -107.717
+-361.333 -56.6149 -354.686 1 0 0 1 -89.2913 -353.066 ] /2 [ 2388 13 3 56.6929
+-361.85 481.333 -344.333 1 0 0 1 141.846 -353.35 ] /3 [ 2410 12 3 -538.583
+-361.85 -113.943 -344.5 1 0 0 1 -453.291 -354.026 ] /4 [ 2434 11 3 56.6929
+-361.488 538.583 -340.937 1 0 0 1 104.031 -346.252 ] >> /PageWidthList <<
+/0 595.276 >> /NumberofPages 1 /DocumentID (xmp.did:4f2038a2-8fcb-9e4a-a2cf-ee6bda5ee913)
+/LastModified (D:20250421050350Z) /NumberOfPageItemsInPage 5 /OriginalDocumentID
+(adobe:docid:indd:ebfdfdf8-f22e-11db-8fec-eec230f20731) /PageUIDList << /0
+4486 >> >> >> /Parent 215 0 R /Contents 317 0 R /Rotate 0 >>
+endobj
+323 0 obj
+<< /Annots 327 0 R /Type /Page /Thumb 325 0 R /MediaBox [ 0 0 595.276 790.866
+] /Resources 326 0 R /CropBox [ 0 0 595.276 790.866 ] /PieceInfo << /InDesign
+<< /PageTransformationMatrixList << /0 [ 1 0 0 1 0 0 ] >> /PageItemUIDToLocationDataMap
+<< /0 [ 2319 2 3 487.481 -361.333 538.583 -354.997 1 0 0 1 541.537 -345.823
+] /1 [ 2341 3 3 -107.717 -361.333 -56.6149 -354.686 1 0 0 1 -89.2913 -353.066
+] /2 [ 2388 4 3 56.6929 -361.85 481.333 -344.333 1 0 0 1 141.846 -353.35 ]
+/3 [ 2410 5 3 -538.583 -361.85 -113.943 -344.5 1 0 0 1 -453.291 -354.026 ]
+/4 [ 2434 6 3 56.6929 -361.488 538.583 -340.937 1 0 0 1 104.031 -346.252 ]
+>> /PageWidthList << /0 595.276 >> /NumberofPages 1 /DocumentID (xmp.did:4f2038a2-8fcb-9e4a-a2cf-ee6bda5ee913)
+/LastModified (D:20250421050350Z) /NumberOfPageItemsInPage 5 /OriginalDocumentID
+(adobe:docid:indd:ebfdfdf8-f22e-11db-8fec-eec230f20731) /PageUIDList << /0
+4524 >> >> >> /Parent 215 0 R /Contents 324 0 R /Rotate 0 >>
+endobj
+449 0 obj
+<< /Annots 466 0 R /Type /Page /Thumb 445 0 R /MediaBox [ 0 0 595.276 790.866
+] /Resources 465 0 R /CropBox [ 0 0 595.276 790.866 ] /PieceInfo << /InDesign
+<< /PageTransformationMatrixList << /0 [ 1 0 0 1 0 0 ] >> /PageWidthList <<
+/0 595.276 >> /NumberofPages 1 /DocumentID (xmp.did:4f2038a2-8fcb-9e4a-a2cf-ee6bda5ee913)
+/LastModified (D:20250421050347Z) /OriginalDocumentID (adobe:docid:indd:ebfdfdf8-f22e-11db-8fec-eec230f20731)
+/PageUIDList << /0 2998 >> >> >> /Parent 8 0 R /Contents [ 457 0 R 458 0 R
+459 0 R 460 0 R 461 0 R 462 0 R 463 0 R 464 0 R ] /Rotate 0 >>
+endobj
+454 0 obj
+<< /Pages 450 0 R /Type /Catalog /OutputIntents 451 0 R /Names 455 0 R /PageMode
+/UseOutlines /Metadata 553 0 R /ViewerPreferences << /Direction /L2R >> /Lang
+(EN) /PageLayout /SinglePage /OpenAction [ 449 0 R /Fit ] /Outlines 456 0 R
+>>
+endobj
+553 0 obj
+<< /Type /Metadata /Subtype /XML /Filter /FlateDecode /Length 324 >> stream
+xuR—nÉ }ÔWˆ(Ìj4j“jóÙaI≥≠…^iÀ:”*Ë¥?ÖÕUóÒ˜ﬁsŒ=ó7QS íöÚ\È®I ;àè⁄{&ÿsJ‡Î„dBq0«ˆ`: ƒÍ=Âﬂˆï¿wcdDH]◊∏ûb°éƒ√êxîPä⁄
+§Øïa™Ùù#˘·…πﬁ´BöBT†„e;q1	ÑùP\üL 3GRÒœÇ◊Ωd•±M‡Ω(…∆%âè=“Î¥4Ò -Ö8ïLù¥ı”ÀXcœ¸cÌ‡]gÁ¬6(ô“¸Â*yü∏µÁ∑JødC…;Úuu‡M:ã…©Åi«4Í|ª]Á©–y6]fà.ñ!ö˘¡
+Ö+?G4Á·˝lA≥ÄéE,pÃglhÿEás”˝ô†›¸¶[+–ÓJ:âIøwÈ‰’∏|
+endstream
+endobj
+xref
+0 2
+0000000000 65535 f 
+0000886557 00000 n 
+3 1
+0000887280 00000 n 
+33 1
+0000888240 00000 n 
+60 1
+0000889205 00000 n 
+79 1
+0000890170 00000 n 
+104 1
+0000891135 00000 n 
+118 1
+0000892107 00000 n 
+172 1
+0000893079 00000 n 
+184 1
+0000894051 00000 n 
+197 1
+0000895023 00000 n 
+210 1
+0000895995 00000 n 
+218 1
+0000896967 00000 n 
+231 1
+0000897939 00000 n 
+243 1
+0000898911 00000 n 
+265 1
+0000899883 00000 n 
+288 1
+0000900855 00000 n 
+297 1
+0000901827 00000 n 
+312 1
+0000902799 00000 n 
+316 1
+0000903755 00000 n 
+323 1
+0000904711 00000 n 
+449 1
+0000905679 00000 n 
+454 1
+0000906266 00000 n 
+553 1
+0000906521 00000 n 
+trailer
+<< /ID [<4B1A9E619ABF60FA4155072A510E5301><1BA7A8AC815FCA8F196E53B8C92E4CCE> ] /Root 454 0 R /Size 554 /Prev 875312 /Info 1 0 R >> 
+startxref
+906949
+%%EOF
